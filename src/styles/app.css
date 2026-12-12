@@ -17,28 +17,6 @@
   background: var(--card);
   border-bottom: 1px solid var(--border);
 }
-.md-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.4rem 0.7rem;
-  background: transparent;
-  color: var(--foreground);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: background 150ms ease-out,
-    border-color 150ms ease-out;
-}
-.md-btn:hover { background: var(--muted); border-color: var(--ring); }
-.md-btn[aria-pressed='true'] {
-  background: var(--primary);
-  color: var(--primary-foreground);
-  border-color: var(--primary);
-}
-.md-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .md-toolbar__spacer { flex: 1 1 auto; }
 .md-toolbar__stat {
   font-family: var(--font-mono);

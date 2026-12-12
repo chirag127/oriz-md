@@ -4,6 +4,11 @@ import { docStats, extractToc } from '../lib/markdown'
 import { loadHighlighter, renderMarkdown } from '../lib/render'
 import { exportHtmlDocument } from '../lib/exportHtml'
 import { SAMPLE_DOC } from '../lib/sample'
+import { Alert, AlertDescription } from '@chirag127/oriz-shell/ui/alert'
+import { Badge } from '@chirag127/oriz-shell/ui/badge'
+import { Button } from '@chirag127/oriz-shell/ui/button'
+import { Separator } from '@chirag127/oriz-shell/ui/separator'
+import { Textarea } from '@chirag127/oriz-shell/ui/textarea'
 
 const STORAGE_KEY = 'oriz-md:doc'
 type View = 'split' | 'editor' | 'preview'
@@ -187,21 +192,31 @@ export default function Studio() {
       <div className="md-toolbar" role="toolbar" aria-label="Editor actions">
         <div className="md-btngroup" role="group" aria-label="View">
           {(['split', 'editor', 'preview'] as View[]).map((v) => (
-            <button
+            <Button
               key={v}
-              className="md-btn"
+              size="sm"
+              variant={view === v ? 'default' : 'outline'}
+              className="font-mono"
               aria-pressed={view === v}
               onClick={() => setView(v)}
             >
               {v}
-            </button>
+            </Button>
           ))}
         </div>
-        <button className="md-btn" aria-pressed={focus} onClick={() => setFocus((f) => !f)}>
+        <Button
+          size="sm"
+          variant={focus ? 'default' : 'outline'}
+          className="font-mono"
+          aria-pressed={focus}
+          onClick={() => setFocus((f) => !f)}
+        >
           focus
-        </button>
-        <button
-          className="md-btn"
+        </Button>
+        <Button
+          size="sm"
+          variant={tocOpen ? 'default' : 'outline'}
+          className="font-mono"
           aria-pressed={tocOpen}
           onClick={() => {
             setTocOpen((o) => !o)
@@ -209,9 +224,11 @@ export default function Studio() {
           }}
         >
           toc
-        </button>
-        <button
-          className="md-btn"
+        </Button>
+        <Button
+          size="sm"
+          variant={aiOpen ? 'default' : 'outline'}
+          className="font-mono"
           aria-pressed={aiOpen}
           onClick={() => {
             setAiOpen((o) => !o)
@@ -219,32 +236,36 @@ export default function Studio() {
           }}
         >
           ai
-        </button>
+        </Button>
         <div className="md-toolbar__spacer" />
         <span className="md-toolbar__stat" aria-live="polite">
           <b>{stats.words}</b> words · <b>{stats.chars}</b> chars · ~<b>{stats.readingMinutes}</b> min
-          {saved ? ' · saved' : ''}
         </span>
-        <button className="md-btn" onClick={exportMd}>
+        {saved && (
+          <Badge variant="secondary" className="font-mono">
+            saved
+          </Badge>
+        )}
+        <Button size="sm" variant="outline" className="font-mono" onClick={exportMd}>
           .md
-        </button>
-        <button className="md-btn" onClick={exportHtml}>
+        </Button>
+        <Button size="sm" variant="outline" className="font-mono" onClick={exportHtml}>
           .html
-        </button>
-        <button className="md-btn" onClick={() => printToPdf()}>
+        </Button>
+        <Button size="sm" variant="outline" className="font-mono" onClick={() => printToPdf()}>
           print → pdf
-        </button>
-        <button className="md-btn" onClick={clearDoc}>
+        </Button>
+        <Button size="sm" variant="outline" className="font-mono" onClick={clearDoc}>
           clear
-        </button>
+        </Button>
       </div>
 
       <div className="md-panes" data-view={view}>
         <div className="md-pane md-pane--editor" ref={paneRef} data-drag={dragging}>
           <span className="md-pane__label">write</span>
-          <textarea
+          <Textarea
             ref={editorRef}
-            className="md-editor"
+            className="md-editor field-sizing-fixed rounded-none border-0 shadow-none focus-visible:ring-0"
             value={doc}
             spellCheck
             onChange={(e) => setDoc(e.target.value)}
@@ -255,7 +276,7 @@ export default function Studio() {
           <div className="md-drop-hint">drop .md to open</div>
         </div>
 
-        <div className="md-seam" aria-hidden="true" />
+        <Separator orientation="vertical" className="md-seam" />
 
         <div className="md-pane md-pane--preview">
           <span className="md-pane__label">read</span>
@@ -296,21 +317,34 @@ export default function Studio() {
             </p>
             <div className="md-ai__actions">
               {(Object.keys(AI_PROMPTS) as AiTask[]).map((t) => (
-                <button key={t} className="md-btn" disabled={aiBusy} onClick={() => runAi(t)}>
+                <Button
+                  key={t}
+                  size="sm"
+                  variant="outline"
+                  className="font-mono"
+                  disabled={aiBusy}
+                  onClick={() => runAi(t)}
+                >
                   {AI_PROMPTS[t].label}
-                </button>
+                </Button>
               ))}
             </div>
-            <div className="md-ai__status" data-err={aiErr} aria-live="polite">
-              {aiBusy && <span className="md-spin" aria-hidden="true" />}
-              {aiStatus}
-            </div>
+            {aiErr ? (
+              <Alert variant="destructive">
+                <AlertDescription>{aiStatus}</AlertDescription>
+              </Alert>
+            ) : (
+              <div className="md-ai__status" aria-live="polite">
+                {aiBusy && <span className="md-spin" aria-hidden="true" />}
+                {aiStatus}
+              </div>
+            )}
             {aiOut && (
               <>
                 <div className="md-ai__out">{aiOut}</div>
-                <button className="md-btn" onClick={insertAi}>
+                <Button size="sm" onClick={insertAi}>
                   Insert into document
-                </button>
+                </Button>
               </>
             )}
           </aside>
