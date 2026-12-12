@@ -4,18 +4,14 @@ import Studio from '../components/Studio.tsx'
 ---
 
 <Base>
-  <section class="md-hero">
-    <p class="md-hero__eyebrow">md.oriz.in · markdown studio</p>
-    <h1 class="md-hero__title">Markdown editor. <em>Write calm, read light.</em></h1>
-    <p class="md-hero__lede">
-      A free split-screen editor for GitHub-Flavored Markdown — live preview, syntax highlighting,
-      auto table of contents, HTML export and print-to-PDF. All in your browser.
+  <div class="space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Markdown editor</h1>
+    <p class="text-lg text-muted-foreground">
+      A free split-screen editor for GitHub-Flavored Markdown with live preview, syntax highlighting,
+      auto table of contents, HTML export and print-to-PDF. No upload, no signup, autosaves locally.
     </p>
-    <a class="md-hero__cta" href="#studio">Start writing ↓</a>
-    <p class="md-hero__meta">
-      <span>no upload</span> · <span>no signup</span> · <span>autosaves locally</span>
-    </p>
-  </section>
-
-  <Studio client:load />
+  </div>
+  <div class="mt-6 overflow-hidden rounded-xl border bg-card">
+    <Studio client:load />
+  </div>
 </Base>

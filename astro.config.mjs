@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
-import VitePWA from '@vite-pwa/astro'
+import { AstroPWAIntegration as VitePWA } from '@vite-pwa/astro'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
@@ -14,17 +14,17 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['favicon.svg', 'robots.txt', 'icons/*.png', 'icons/*.svg'],
+      includeAssets: ['favicon.svg', 'robots.txt', 'icons/icon-192.png', 'icons/icon-256.png', 'icons/icon-384.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/icon.svg', 'icons/maskable.svg'],
       manifest: {
-        name: 'oriz Markdown',
+        name: 'Oriz Markdown',
         short_name: 'Markdown',
         id: '/',
         start_url: '/',
         scope: '/',
         display: 'standalone',
         orientation: 'any',
-        background_color: '#f3f5f2',
-        theme_color: '#4a7c6f',
+        background_color: '#ffffff',
+        theme_color: '#ffffff',
         description: 'Split-screen zen Markdown studio: live GFM preview, syntax highlighting, auto TOC, HTML export and print-to-PDF. 100% in your browser.',
         categories: ['productivity'],
         lang: 'en',
@@ -42,12 +42,12 @@ export default defineConfig({
           { src: '/screenshots/mobile.png', sizes: '390x844', type: 'image/png', label: 'oriz Markdown studio on mobile' },
         ],
       },
-      workbox: {
+      generateSW: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest,woff2}'],
         navigateFallback: '/',
         runtimeCaching: [
           {
-            urlPattern: ({ url }) => /(?:g4f|pollinations|deepinfra|puter)/i.test(url.hostname),
+            urlPattern: /^https:\/\/[^/]*(?:g4f|pollinations|deepinfra|puter)[^/]*\//i,
             handler: 'NetworkFirst',
             options: {
               cacheName: 'oz-ai-calls',

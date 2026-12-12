@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { downloadBlob, onDropZone, printToPdf, readAsText } from '@chirag127/oz-file'
+import { downloadBlob, onDropZone, printToPdf, readAsText } from '../lib/file'
 import { docStats, extractToc } from '../lib/markdown'
 import { loadHighlighter, renderMarkdown } from '../lib/render'
 import { exportHtmlDocument } from '../lib/exportHtml'
@@ -150,12 +150,15 @@ export default function Studio() {
     setAiOut('')
     setAiStatus('thinking…')
     try {
-      const { complete } = await import('@chirag127/oz-ai')
+      const { createAiClient } = await import('@chirag127/oz-ai')
       const input = doc.trim() || SAMPLE_DOC
-      const text = await complete(input, {
-        system: AI_PROMPTS[task].system,
+      const text = await createAiClient().chat({
+        messages: [
+          { role: 'system', content: AI_PROMPTS[task].system },
+          { role: 'user', content: input },
+        ],
         signal: ac.signal,
-      })
+      }).text
       setAiOut(text.trim())
       setAiStatus('done — review then Insert')
     } catch {
