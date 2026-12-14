@@ -4,6 +4,10 @@ import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import { AstroPWAIntegration as VitePWA } from '@vite-pwa/astro'
 import tailwindcss from '@tailwindcss/vite'
+import { fileURLToPath } from 'node:url'
+
+// oz-ai ships no prebuilt dist in the kit checkout, so resolve it from source.
+const ozAiSrc = fileURLToPath(new URL('../../../../oriz-kit/packages/oz-ai/src/index.ts', import.meta.url))
 
 export default defineConfig({
   site: 'https://md.oriz.in',
@@ -63,5 +67,6 @@ export default defineConfig({
   ],
   vite: {
     plugins: [tailwindcss()],
+    resolve: { alias: { '@chirag127/oz-ai': ozAiSrc } },
   },
 })
