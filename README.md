@@ -96,4 +96,4 @@ Stable and live at https://md.oriz.in.
 
 ## License
 
-MIT © Chirag Singhal — chirag@oriz.in
+AGPL-3.0-or-later © Chirag Singhal — chirag@oriz.in
